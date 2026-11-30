@@ -26,7 +26,7 @@ This RACI Matrix defines the roles and responsibilities of the three team member
 | Frontend development | R/A | R | C |
 | Backend development | C | I | R/A |
 | Database integration | C | I | R/A |
-| Frontend and backend integration | A | R | R |
+| Frontend and backend integration | R/A | R | R |
 | Functional testing | C | C | R/A |
 | Bug fixing | R | R | A |
 | Project documentation | R | R | R |
