@@ -3,48 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All in One - Online Shopping & Delivery Platform</title>
+    <title>All in One - Online Shopping & Multi-Vendor Delivery Ecosystem</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; color: #333; }
-        header { background: linear-gradient(135deg, #FF5722, #F4511E); color: white; padding: 60px 20px; text-align: center; }
-        header h1 { font-size: 3rem; margin-bottom: 10px; }
-        header p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 20px auto; }
-        .btn { background: white; color: #FF5722; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: bold; display: inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .feature-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; }
-        .feature-card h3 { color: #FF5722; margin-top: 15px; }
-        footer { text-align: center; padding: 30px; background: #333; color: white; margin-top: 60px; }
+        :root {
+            --primary-color: #FF5722;
+            --secondary-color: #F4511E;
+            --dark-color: #212121;
+            --light-color: #F9F9F9;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--light-color); color: var(--dark-color); line-height: 1.6; }
+
+        /* Hero Section */
+        header { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 80px 20px; text-align: center; }
+        header h1 { font-size: 3.5rem; margin-bottom: 15px; font-weight: 700; }
+        header p { font-size: 1.3rem; max-width: 700px; margin: 0 auto 30px auto; opacity: 0.95; }
+        .btn-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn { background: white; color: var(--primary-color); padding: 14px 32px; border-radius: 30px; text-decoration: none; font-weight: bold; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: transform 0.2s, background 0.2s; }
+        .btn:hover { transform: translateY(-2px); background: #fff3e0; }
+        .btn-outline { background: transparent; color: white; border: 2px solid white; }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); color: white; }
+
+        /* Container */
+        .container { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+
+        /* Section Title */
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--dark-color); margin-bottom: 10px; }
+        .section-title p { font-size: 1.1rem; color: #666; }
+
+        /* Features Grid */
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 40px 30px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); text-align: center; transition: transform 0.3s; }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-icon { font-size: 3rem; margin-bottom: 20px; display: inline-block; }
+        .feature-card h3 { color: var(--primary-color); margin-bottom: 15px; font-size: 1.4rem; }
+        .feature-card p { color: #666; font-size: 0.95rem; }
+
+        /* Tech Stack */
+        .tech-section { background: white; padding: 60px 20px; margin-top: 80px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+        .tech-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; text-align: center; }
+        .tech-item { font-weight: bold; color: #555; font-size: 1.1rem; }
+
+        /* Footer */
+        footer { text-align: center; padding: 40px 20px; background: var(--dark-color); color: white; margin-top: 80px; }
+        footer p { opacity: 0.8; }
+        footer a { color: var(--primary-color); text-decoration: none; }
     </style>
 </head>
 <body>
+
     <header>
         <h1>All in One</h1>
-        <p>Your Ultimate Multi-Vendor E-Commerce, Online Shopping & Live Delivery Ecosystem</p>
-        <a href="https://github.com/deepeshmagar21/Online-shopping.git" class="btn">View on GitHub</a>
+        <p>The Ultimate Multi-Vendor E-Commerce, Online Shopping & Live Delivery Tracking Ecosystem for Android</p>
+        <div class="btn-group">
+            <a href="https://github.com/deepeshmagar21/Online-shopping.git" class="btn">Explore GitHub Repository</a>
+            <a href="#features" class="btn btn-outline">Learn More</a>
+        </div>
     </header>
-    <div class="container">
+
+    <div class="container" id="features">
+        <div class="section-title">
+            <h2>Powerful Features</h2>
+            <p>Built with modern Android standards and cloud architecture to provide a seamless commerce experience.</p>
+        </div>
+
         <div class="features">
             <div class="feature-card">
-                <h3>🛍️ Multi-Vendor Catalog</h3>
-                <p>Browse top-rated stores and products across food, fashion, electronics, shoes, and beauty.</p>
+                <div class="feature-icon">🛍️</div>
+                <h3>Multi-Vendor Marketplace</h3>
+                <p>Browse decentralized vendor storefronts and diverse product categories including Food, Fashion, Electronics, Shoes, and Beauty.</p>
             </div>
             <div class="feature-card">
-                <h3>🔍 Instant Search</h3>
-                <p>Real-time query filtering and instant product discovery across active inventories.</p>
+                <div class="feature-icon">🔍</div>
+                <h3>Real-Time Smart Search</h3>
+                <p>Instant query filtering and dynamic product discovery across active inventories and curated catalogs.</p>
             </div>
             <div class="feature-card">
-                <h3>💳 Secure Checkout</h3>
-                <p>Flexible payment methods including Pay on Delivery and secure Debit/Credit Card options.</p>
+                <div class="feature-icon">💳</div>
+                <h3>Secure Flexible Checkout</h3>
+                <p>Seamless checkout supporting both Pay on Delivery and secure Debit/Credit Card payment options with instant confirmation.</p>
             </div>
             <div class="feature-card">
-                <h3>🗺️ Live GPS Tracking</h3>
-                <p>Track order deliveries in real-time from seller to buyer location on Google Maps.</p>
+                <div class="feature-icon">🗺️</div>
+                <h3>Google Maps Live Tracking</h3>
+                <p>Pinpoint delivery locations with map pickers and track order shipments live from seller to buyer location in real time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Cart & Favourites Management</h3>
+                <p>Manage multiple cart items with instant grand-total calculation and bookmark your favorite products.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Delivery Agent Portal</h3>
+                <p>Comprehensive delivery agent profile submission workflow and real-time order approval management.</p>
             </div>
         </div>
     </div>
+
+    <div class="tech-section">
+        <div class="section-title" style="margin-bottom: 30px;">
+            <h2>Built With Modern Tech Stack</h2>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-item">📱 Native Android (Java/Kotlin)</div>
+            <div class="tech-item">🔥 Google Firebase (Firestore & Auth)</div>
+            <div class="tech-item">📍 Google Maps & Location API</div>
+            <div class="tech-item">🔔 Firebase Cloud Messaging (FCM)</div>
+        </div>
+    </div>
+
     <footer>
-        <p>&copy; 2026 All in One Platform. All rights reserved.</p>
+        <p>&copy; 2026 All in One Platform. Developed by Deepesh Magar. <br>Source code available on <a href="https://github.com/deepeshmagar21/Online-shopping.git">GitHub</a>.</p>
     </footer>
+
 </body>
 </html>
