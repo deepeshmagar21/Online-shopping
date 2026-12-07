@@ -109,9 +109,9 @@ The project documentation is divided into the following phases:
 
 | Team Member | Main Responsibilities |
 |---|---|
-| Pun Rama | UI/UX design, mockups, and frontend development |
-| Lakpa Dorje Tamang | Frontend development |
-| Gharti Magar Deepesh | Backend development and testing |
+| Team Member 1 | UI/UX design, mockups, and frontend development |
+| Team Member 2 | Frontend development |
+| Team Member 3 | Backend development and testing |
 
 The team members collaborate on integration, documentation, and project review.
 

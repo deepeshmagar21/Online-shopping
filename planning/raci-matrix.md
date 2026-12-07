@@ -2,7 +2,7 @@
 
 ## 1. Introduction
 
-This RACI Matrix defines the roles and responsibilities of the three team members working on the All in One – Online Shopping and Multi-Vendor Delivery Ecosystem project.
+This RACI Matrix defines the roles and responsibilities of the development team working on the All in One – Online Shopping and Multi-Vendor Delivery Ecosystem project.
 
 **RACI Meaning:**
 - **R – Responsible:** Performs the task.
@@ -14,13 +14,13 @@ This RACI Matrix defines the roles and responsibilities of the three team member
 
 | No. | Team Member | Main Role |
 |---|---|---|
-| 1 | Pun Rama | Frontend and UI/UX Lead |
-| 2 | Lakpa Dorje Tamang | Frontend Developer |
-| 3 | Gharti Magar Deepesh | Backend and Testing Lead |
+| 1 | Lead Developer | Frontend and UI/UX Lead |
+| 2 | Frontend Developer | Frontend Developer |
+| 3 | Backend Developer | Backend and Testing Lead |
 
 ## 3. RACI Responsibility Matrix
 
-| Project Activities | Pun Rama | Lakpa Dorje Tamang | Gharti Magar Deepesh |
+| Project Activities | Lead Developer | Frontend Developer | Backend Developer |
 |---|:---:|:---:|:---:|
 | UI/UX design and mockups | R/A | C | I |
 | Frontend development | R/A | R | C |
@@ -34,23 +34,23 @@ This RACI Matrix defines the roles and responsibilities of the three team member
 
 ## 4. Team Responsibilities
 
-### Pun Rama – Frontend and UI/UX Lead
+### Lead Developer – Frontend and UI/UX Lead
 - Leads UI/UX design and mockup creation.
 - Leads frontend development.
 - Coordinates user interface implementation.
 
-### Lakpa Dorje Tamang – Frontend Developer
+### Frontend Developer – Frontend Developer
 - Supports frontend development.
 - Implements frontend components and assists with integration.
 
-### Gharti Magar Deepesh – Backend and Testing Lead
+### Backend Developer – Backend and Testing Lead
 - Leads backend and database development.
 - Manages backend integration.
 - Leads functional testing and bug fixing.
 
 ## 5. Shared Responsibilities
 
-All three members contribute to:
+All members contribute to:
 - Project documentation.
 - Team communication and discussions.
 - Project review and improvement.
@@ -58,4 +58,4 @@ All three members contribute to:
 
 ## 6. Conclusion
 
-The RACI Matrix establishes clear responsibilities among the team members. Pun Rama leads frontend and UI/UX activities, Gharti Magar Deepesh leads backend development and testing, and Lakpa Dorje Tamang supports frontend development. All members contribute to project documentation and completion.
+The RACI Matrix establishes clear responsibilities among the team members. The Lead Developer leads frontend and UI/UX activities, the Backend Developer leads backend development and testing, and the Frontend Developer supports frontend development. All members contribute to project documentation and completion.
