@@ -10,169 +10,299 @@
             --secondary-color: #F4511E;
             --dark-color: #212121;
             --light-color: #F9F9F9;
+            --gray-color: #f1f1f1;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--light-color); color: var(--dark-color); line-height: 1.6; }
 
-        /* Navbar */
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
-        nav .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); }
-        nav .nav-links { display: flex; gap: 20px; align-items: center; }
-        nav .nav-links a { text-decoration: none; color: var(--dark-color); font-weight: 600; transition: color 0.2s; }
-        nav .nav-links a:hover { color: var(--primary-color); }
+        /* Top Bar & Navbar */
+        .top-bar { background: #fff; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary-color); font-style: italic; }
+        .nav-menu { display: flex; gap: 30px; list-style: none; font-weight: 600; font-size: 0.95rem; }
+        .nav-menu a { text-decoration: none; color: var(--dark-color); transition: color 0.2s; }
+        .nav-menu a:hover { color: var(--primary-color); }
+        .search-cart { display: flex; align-items: center; gap: 20px; }
+        .search-box { padding: 8px 15px; border-radius: 20px; border: 1px solid #ddd; outline: none; width: 220px; }
+        .cart-badge { background: var(--primary-color); color: white; border-radius: 50%; padding: 2px 7px; font-size: 0.75rem; vertical-align: top; }
 
         /* Hero Section */
-        header { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 100px 20px; text-align: center; }
-        header h1 { font-size: 3.8rem; margin-bottom: 20px; font-weight: 800; animation: fadeInDown 1s ease-in-out; }
-        header p { font-size: 1.4rem; max-width: 750px; margin: 0 auto 35px auto; opacity: 0.95; animation: fadeInUp 1s ease-in-out; }
-        .btn-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-        .btn { background: white; color: var(--primary-color); padding: 15px 35px; border-radius: 30px; text-decoration: none; font-weight: bold; display: inline-block; box-shadow: 0 6px 15px rgba(0,0,0,0.2); transition: transform 0.2s, background 0.2s; }
-        .btn:hover { transform: translateY(-3px); background: #fff3e0; }
-        .btn-outline { background: transparent; color: white; border: 2px solid white; }
-        .btn-outline:hover { background: rgba(255,255,255,0.15); color: white; }
-
-        /* Stats Bar */
-        .stats-bar { background: white; display: flex; justify-content: space-around; padding: 30px 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); max-width: 1000px; margin: -40px auto 0 auto; border-radius: 16px; position: relative; z-index: 10; flex-wrap: wrap; gap: 20px; }
-        .stat-item { text-align: center; }
-        .stat-item h3 { font-size: 2.2rem; color: var(--primary-color); font-weight: 700; }
-        .stat-item p { color: #666; font-size: 0.95rem; font-weight: 600; }
+        .hero { display: flex; align-items: center; justify-content: space-between; padding: 60px 80px; background: #fff; margin-bottom: 40px; }
+        .hero-content { max-width: 550px; }
+        .hero-content h1 { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; color: var(--dark-color); }
+        .hero-content h1 span { color: var(--primary-color); }
+        .hero-content p { color: #666; font-size: 1.1rem; margin-bottom: 30px; }
+        .hero-btn { background: var(--dark-color); color: white; padding: 14px 35px; border-radius: 30px; text-decoration: none; font-weight: bold; display: inline-block; transition: background 0.2s; }
+        .hero-btn:hover { background: var(--primary-color); }
+        .hero-image { max-width: 500px; text-align: right; }
+        .hero-image img { width: 100%; border-radius: 12px; }
 
         /* Container */
-        .container { max-width: 1200px; margin: 80px auto; padding: 0 20px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-        /* Section Title */
-        .section-title { text-align: center; margin-bottom: 50px; }
-        .section-title h2 { font-size: 2.5rem; color: var(--dark-color); margin-bottom: 10px; }
-        .section-title p { font-size: 1.1rem; color: #666; }
+        /* Category Section */
+        .category-section { background: var(--dark-color); color: white; padding: 30px 40px; border-radius: 16px; margin-bottom: 60px; display: flex; align-items: center; justify-content: space-between; }
+        .category-title { font-size: 1.8rem; font-weight: 700; }
+        .category-list { display: flex; gap: 20px; list-style: none; overflow-x: auto; }
+        .category-item { background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 25px; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+        .category-item:hover, .category-item.active { background: var(--primary-color); }
 
-        /* Features Grid */
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .feature-card { background: white; padding: 40px 30px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); text-align: center; transition: transform 0.3s; }
-        .feature-card:hover { transform: translateY(-5px); }
-        .feature-icon { font-size: 3rem; margin-bottom: 20px; display: inline-block; }
-        .feature-card h3 { color: var(--primary-color); margin-bottom: 15px; font-size: 1.4rem; }
-        .feature-card p { color: #666; font-size: 0.95rem; }
+        /* Section Header */
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .section-header h2 { font-size: 2rem; font-weight: 700; }
+        .view-all { color: var(--primary-color); text-decoration: none; font-weight: 600; }
 
-        /* Links Section */
-        .links-section { background: #fff3e0; padding: 60px 20px; text-align: center; border-radius: 16px; margin: 60px 0; }
-        .links-section h2 { font-size: 2rem; color: var(--dark-color); margin-bottom: 15px; }
-        .links-section p { font-size: 1.1rem; color: #555; margin-bottom: 25px; }
-        .public-link { display: inline-block; background: var(--primary-color); color: white; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: bold; word-break: break-all; margin: 5px; }
+        /* Product Grid */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .product-card { background: white; border-radius: 12px; padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); position: relative; transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-3px); }
+        .product-img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; background: #eee; }
+        .product-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 5px; color: var(--dark-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .product-category { color: #888; font-size: 0.85rem; margin-bottom: 8px; text-transform: uppercase; }
+        .product-rating { color: #ffc107; font-size: 0.9rem; margin-bottom: 10px; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); }
+        .add-cart-btn { background: var(--gray-color); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s, color 0.2s; }
+        .product-card:hover .add-cart-btn { background: var(--primary-color); color: white; }
+
+        /* Testimonials */
+        .testimonial-section { background: white; padding: 70px 20px; margin-bottom: 60px; text-align: center; }
+        .testimonial-card { max-width: 600px; margin: 0 auto; background: var(--light-color); padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+        .testimonial-card p { font-style: italic; color: #555; margin-bottom: 20px; font-size: 1.1rem; }
+        .testimonial-author { font-weight: 700; color: var(--dark-color); }
+
+        /* Newsletter */
+        .newsletter { background: #fff3e0; padding: 50px 40px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; flex-wrap: wrap; gap: 20px; }
+        .newsletter-content h3 { font-size: 1.8rem; color: var(--dark-color); margin-bottom: 5px; }
+        .newsletter-form { display: flex; gap: 10px; }
+        .newsletter-input { padding: 12px 20px; border-radius: 25px; border: 1px solid #ccc; width: 300px; outline: none; }
+        .newsletter-btn { background: var(--primary-color); color: white; border: none; padding: 12px 25px; border-radius: 25px; font-weight: bold; cursor: pointer; }
 
         /* Footer */
-        footer { text-align: center; padding: 40px 20px; background: var(--dark-color); color: white; margin-top: 80px; }
-        footer p { opacity: 0.8; }
-        footer a { color: var(--primary-color); text-decoration: none; }
+        footer { background: var(--dark-color); color: #bbb; padding: 60px 40px 30px 40px; font-size: 0.9rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #bbb; text-decoration: none; transition: color 0.2s; }
+        .footer-col ul li a:hover { color: white; }
+        .footer-bottom { text-align: center; border-top: 1px solid #333; padding-top: 20px; color: #777; }
     </style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">🚀 All in One</div>
-        <div class="nav-links">
-            <a href="#features">Features</a>
-            <a href="#preview">App Preview</a>
-            <a href="#links">Get Access</a>
-            <a href="https://github.com/deepeshmagar21/Online-shopping.git" target="_blank" class="btn" style="padding: 8px 20px; font-size: 0.9rem;">GitHub</a>
-        </div>
-    </nav>
-
-    <header>
-        <h1>Shop Smarter, Deliver Faster</h1>
-        <p>Experience the ultimate multi-vendor e-commerce, instant online shopping, and live Google Maps order tracking ecosystem in one powerful Android app.</p>
-        <div class="btn-group">
-            <a href="https://github.com/deepeshmagar21/Online-shopping.git" target="_blank" class="btn">Download Source Code</a>
-            <a href="#links" class="btn btn-outline">Live Project Links</a>
-        </div>
-    </header>
-
-    <div class="stats-bar">
-        <div class="stat-item">
-            <h3>50+</h3>
-            <p>Active Vendors</p>
-        </div>
-        <div class="stat-item">
-            <h3>100%</h3>
-            <p>Real-Time Sync</p>
-        </div>
-        <div class="stat-item">
-            <h3>4.9 ★</h3>
-            <p>User Rating</p>
-        </div>
-        <div class="stat-item">
-            <h3>24/7</h3>
-            <p>Live GPS Tracking</p>
+    <!-- Navbar -->
+    <div class="top-bar">
+        <div class="logo">All in One</div>
+        <ul class="nav-menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Food</a></li>
+            <li><a href="#">Fashion</a></li>
+            <li><a href="#">Electronics</a></li>
+            <li><a href="#">Beauty</a></li>
+            <li><a href="#">Shoes</a></li>
+        </ul>
+        <div class="search-cart">
+            <input type="text" class="search-box" placeholder="Search products...">
+            <div>🛒 <span class="cart-badge">2</span></div>
         </div>
     </div>
 
-    <div class="container" id="features">
-        <div class="section-title">
-            <h2>Why Choose All in One?</h2>
-            <p>Engineered with cutting-edge mobile architecture and cloud integration for unmatched performance.</p>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Easy Shopping <br><span>Stay Happy.</span></h1>
+            <p>Discover multi-vendor stores, fresh food, trendy fashion, and daily essentials delivered right to your doorstep with live Google Maps tracking.</p>
+            <a href="#" class="hero-btn">Start Shopping ➔</a>
+        </div>
+        <div class="hero-image">
+            <img src="landing-preview.png" alt="All in One App Preview">
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- Category Bar -->
+        <div class="category-section">
+            <div class="category-title">Category</div>
+            <ul class="category-list">
+                <li class="category-item active">All</li>
+                <li class="category-item">Food & Groceries</li>
+                <li class="category-item">Fashion</li>
+                <li class="category-item">Electronics</li>
+                <li class="category-item">Beauty</li>
+                <li class="category-item">Shoes</li>
+            </ul>
         </div>
 
-        <div class="features">
-            <div class="feature-card">
-                <div class="feature-icon">🛍️</div>
-                <h3>Multi-Vendor Marketplace</h3>
-                <p>Explore decentralized stores across food, fashion, electronics, shoes, and beauty with intuitive category navigation.</p>
+        <!-- Trending Section -->
+        <div class="section-header">
+            <h2>Trending Of This Month</h2>
+            <a href="#" class="view-all">View All ➔</a>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Running Shoes" class="product-img">
+                <div class="product-category">Shoes</div>
+                <div class="product-title">Sports Running Sneakers</div>
+                <div class="product-rating">★★★★★ (4.8)</div>
+                <div class="product-footer">
+                    <div class="product-price">₩89,000</div>
+                    <button class="add-cart-btn">＋</button>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🔍</div>
-                <h3>Real-Time Smart Search</h3>
-                <p>Instantly find products as you type with high-speed query filtering across active inventories.</p>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" alt="Cheeseburger" class="product-img">
+                <div class="product-category">Food</div>
+                <div class="product-title">Grilled Cheeseburger & Fries</div>
+                <div class="product-rating">★★★★★ (4.9)</div>
+                <div class="product-footer">
+                    <div class="product-price">₩15,000</div>
+                    <button class="add-cart-btn">＋</button>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">💳</div>
-                <h3>Secure Flexible Checkout</h3>
-                <p>Choose between Pay on Delivery and secure Debit/Credit Card payment gateway options with instant order confirmation.</p>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3" alt="Pizza" class="product-img">
+                <div class="product-category">Food</div>
+                <div class="product-title">Margherita Thin Crust Pizza</div>
+                <div class="product-rating">★★★★★ (4.7)</div>
+                <div class="product-footer">
+                    <div class="product-price">₩18,000</div>
+                    <button class="add-cart-btn">＋</button>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🗺️</div>
-                <h3>Google Maps Live Tracking</h3>
-                <p>Select delivery locations directly on the map and track order shipments live from seller to buyer in real-time.</p>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3" alt="Handbag" class="product-img">
+                <div class="product-category">Fashion</div>
+                <div class="product-title">Designer Leather Handbag</div>
+                <div class="product-rating">★★★★★ (4.6)</div>
+                <div class="product-footer">
+                    <div class="product-price">₩120,000</div>
+                    <button class="add-cart-btn">＋</button>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">📦</div>
-                <h3>Multi-Product Cart</h3>
-                <p>Add multiple items to cart, calculate grand totals automatically, and manage favourites with ease.</p>
+        </div>
+
+        <!-- Popular Section -->
+        <div class="section-header">
+            <h2>Popular On All in One</h2>
+            <a href="#" class="view-all">View All ➔</a>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518" alt="Cotton T-Shirt" class="product-img">
+                <div class="product-category">Cloths</div>
+                <div class="product-title">Casual Organic Cotton T-Shirt</div>
+                <div class="product-rating">★★★★★ (4.5)</div>
+                <div class="product-footer">
+                    <div class="product-price">₩25,000</div>
+                    <button class="add-cart-btn">＋</button>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🚀</div>
-                <h3>Delivery Agent Portal</h3>
-                <p>Complete agent profiles, manage order approvals, and streamline local dispatch logistics.</p>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa" alt="Lipstick" class="product-img">
+                <div class="product-category">Beauty</div>
+                <div class="product-title">Matte Liquid Lipstick Set</div>
+                <div class="product-rating">★★★★★ (4.8)</div>
+                <div class="product-footer">
+                    <div class="product-price">₩28,000</div>
+                    <button class="add-cart-btn">＋</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" alt="Watch" class="product-img">
+                <div class="product-category">Electronics</div>
+                <div class="product-title">Minimalist Gold Smart Watch</div>
+                <div class="product-rating">★★★★★ (4.9)</div>
+                <div class="product-footer">
+                    <div class="product-price">₩89,000</div>
+                    <button class="add-cart-btn">＋</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a" alt="Sneakers" class="product-img">
+                <div class="product-category">Shoes</div>
+                <div class="product-title">Classic White Casual Sneakers</div>
+                <div class="product-rating">★★★★★ (4.7)</div>
+                <div class="product-footer">
+                    <div class="product-price">₩75,000</div>
+                    <button class="add-cart-btn">＋</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testimonial-section">
+        <div class="container">
+            <h2 style="margin-bottom: 30px; font-size: 2.2rem;">Testimonial</h2>
+            <div class="testimonial-card">
+                <p>"All in One has completely transformed how I order food and shop for essentials. The real-time Google Maps tracking and Pay on Delivery option make it so reliable and convenient!"</p>
+                <div class="testimonial-author">Zian Ckay</div>
+                <div style="color: #888; font-size: 0.85rem;">Verified Customer</div>
             </div>
         </div>
     </div>
 
-    <!-- App Mockups & Preview Gallery -->
-    <div class="container" id="preview" style="margin-top: 80px;">
-        <div class="section-title">
-            <h2>App Mockups & Previews</h2>
-            <p>Visual UI designs and mockups from the project design phase.</p>
-        </div>
-        <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
-            <div style="background: white; padding: 20px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); text-align: center;">
-                <img src="landing-preview.png" alt="All in One App Mockup Preview" style="max-width: 320px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-                <p style="margin-top: 15px; font-weight: bold; color: var(--dark-color);">App Theme & Dashboard Preview</p>
+    <!-- Newsletter -->
+    <div class="container">
+        <div class="newsletter">
+            <div class="newsletter-content">
+                <h3>Get discount 30% off</h3>
+                <p>Subscribe to our newsletter and receive exclusive deals on your first order.</p>
+            </div>
+            <div class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email...">
+                <button class="newsletter-btn">Subscribe</button>
             </div>
         </div>
     </div>
 
-    <!-- Links Section -->
-    <div class="container" id="links">
-        <div class="links-section">
-            <h2>Access Project & Landing Page Links</h2>
-            <p>Direct links to the live repository and hosted landing page access:</p>
-            <div>
-                <a href="https://github.com/deepeshmagar21/Online-shopping.git" target="_blank" class="public-link">GitHub Repository: https://github.com/deepeshmagar21/Online-shopping.git</a><br>
-                <a href="https://deepeshmagar21.github.io/Online-shopping/" target="_blank" class="public-link">Hosted Landing Page: https://deepeshmagar21.github.io/Online-shopping/</a>
-            </div>
-        </div>
-    </div>
-
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 All in One Platform. All rights reserved. <br>Source code available on <a href="https://github.com/deepeshmagar21/Online-shopping.git" target="_blank">GitHub</a>.</p>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 style="font-style: italic; font-size: 1.4rem; color: var(--primary-color);">All in One</h4>
+                    <p>Your premier multi-vendor e-commerce and live delivery tracking platform.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Store Locations</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Extra</h4>
+                    <ul>
+                        <li><a href="#">Brands</a></li>
+                        <li><a href="#">Gift Certificates</a></li>
+                        <li><a href="#">Affiliates</a></li>
+                        <li><a href="#">Specials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>Address: Naju-si, Jeollanam-do, South Korea</p>
+                    <p>Email: support@allinone.com</p>
+                    <p>Phone: +82 10-0000-0000</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 All in One Platform. All rights reserved.</p>
+            </div>
+        </div>
     </footer>
 
 </body>
