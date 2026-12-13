@@ -130,6 +130,9 @@ Repository:
 
 [All in One – Online Shopping](https://github.com/deepeshmagar21/Online-shopping)
 
+**Live Landing Page:**
+[https://deepeshmagar21.github.io/Online-shopping/](https://deepeshmagar21.github.io/Online-shopping/)
+
 ## 9. Project Status
 
 This repository contains the Android application source code and supporting project documentation.
